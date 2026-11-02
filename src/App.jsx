@@ -1098,47 +1098,56 @@ function AddMemberModal({ onClose, onSubmit, structures, members }) {
     onSubmit({ name, phone, address, category });
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      submit();
+    }
+  };
+
   return (
     <ModalShell onClose={onClose}>
-      <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h3 className="font-display font-semibold text-base">Add member</h3>
-        <button onClick={onClose} className="text-slate-400 hover:text-slate-600 cursor-pointer p-1"><X size={18} /></button>
-      </div>
-      <div className="px-5 sm:px-6 py-4 sm:py-5 space-y-4 overflow-y-auto">
-        <div>
-          <label className="text-xs font-medium text-slate-500 mb-1.5 block">Name</label>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10" />
+      <form onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex flex-col h-full overflow-hidden">
+        <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <h3 className="font-display font-semibold text-base">Add member</h3>
+          <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-600 cursor-pointer p-1"><X size={18} /></button>
         </div>
-        <div>
-          <label className="text-xs font-medium text-slate-500 mb-1.5 block">Mobile</label>
-          <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="10-digit mobile number" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10" />
-        </div>
-        <div>
-          <label className="text-xs font-medium text-slate-500 mb-1.5 block">Address (Optional)</label>
-          <input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Member address" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10" />
-        </div>
-        <div>
-          <label className="text-xs font-medium text-slate-500 mb-1.5 block">Category</label>
-          <div className="flex gap-2">
-            {["Deluxe", "Premium"].map((c) => (
-              <button
-                key={c}
-                onClick={() => setCategory(c)}
-                className={`flex-1 px-3 py-2.5 rounded-lg border text-sm font-medium cursor-pointer transition-colors ${category === c ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 text-slate-600 hover:bg-slate-50"
-                  }`}
-              >
-                {c}
-              </button>
-            ))}
+        <div className="px-5 sm:px-6 py-4 sm:py-5 space-y-4 overflow-y-auto" onKeyDown={handleKeyDown}>
+          <div>
+            <label className="text-xs font-medium text-slate-500 mb-1.5 block">Name</label>
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10" />
           </div>
-          <p className="text-[11px] text-slate-400 mt-1.5">{activeCount}/{structures[category].total} seats currently used. New member is placed in the next open seat.</p>
+          <div>
+            <label className="text-xs font-medium text-slate-500 mb-1.5 block">Mobile</label>
+            <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="10-digit mobile number" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10" />
+          </div>
+          <div>
+            <label className="text-xs font-medium text-slate-500 mb-1.5 block">Address (Optional)</label>
+            <input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Member address" className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10" />
+          </div>
+          <div>
+            <label className="text-xs font-medium text-slate-500 mb-1.5 block">Category</label>
+            <div className="flex gap-2">
+              {["Deluxe", "Premium"].map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setCategory(c)}
+                  className={`flex-1 px-3 py-2.5 rounded-lg border text-sm font-medium cursor-pointer transition-colors ${category === c ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 text-slate-600 hover:bg-slate-50"}`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] text-slate-400 mt-1.5">{activeCount}/{structures[category].total} seats currently used. New member is placed in the next open seat.</p>
+          </div>
+          {error && <p className="text-xs text-red-600 flex items-center gap-1"><AlertCircle size={13} className="shrink-0" />{error}</p>}
         </div>
-        {error && <p className="text-xs text-red-600 flex items-center gap-1"><AlertCircle size={13} className="shrink-0" />{error}</p>}
-      </div>
-      <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-t border-slate-100 flex justify-end gap-2 shrink-0 bg-slate-50/50">
-        <button onClick={onClose} className="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Cancel</button>
-        <button onClick={submit} className="px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">Add member</button>
-      </div>
+        <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-t border-slate-100 flex justify-end gap-2 shrink-0 bg-slate-50/50">
+          <button type="button" onClick={onClose} className="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Cancel</button>
+          <button type="submit" className="px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">Add member</button>
+        </div>
+      </form>
     </ModalShell>
   );
 }
@@ -1155,54 +1164,63 @@ function EditMemberModal({ member, onClose, onSubmit }) {
     onSubmit({ id: member.id, name, phone, address });
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      submit();
+    }
+  };
+
   return (
     <ModalShell onClose={onClose}>
-      <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <div>
-          <h3 className="font-display font-semibold text-base">Edit member</h3>
-          <p className="text-xs text-slate-400 mt-0.5">{member?.category} Member</p>
+      <form onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex flex-col h-full overflow-hidden">
+        <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <div>
+            <h3 className="font-display font-semibold text-base">Edit member</h3>
+            <p className="text-xs text-slate-400 mt-0.5">{member?.category} Member</p>
+          </div>
+          <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-600 cursor-pointer p-1"><X size={18} /></button>
         </div>
-        <button onClick={onClose} className="text-slate-400 hover:text-slate-600 cursor-pointer p-1"><X size={18} /></button>
-      </div>
-      <div className="px-5 sm:px-6 py-4 sm:py-5 space-y-4 overflow-y-auto">
-        <div>
-          <label className="text-xs font-medium text-slate-500 mb-1.5 block">Name</label>
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Full name"
-            className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
-          />
+        <div className="px-5 sm:px-6 py-4 sm:py-5 space-y-4 overflow-y-auto" onKeyDown={handleKeyDown}>
+          <div>
+            <label className="text-xs font-medium text-slate-500 mb-1.5 block">Name</label>
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Full name"
+              className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-medium text-slate-500 mb-1.5 block">Mobile</label>
+            <input
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="10-digit mobile number"
+              className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-medium text-slate-500 mb-1.5 block">Address (Optional)</label>
+            <input
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder="Member address"
+              className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+            />
+          </div>
+          {error && (
+            <p className="text-xs text-red-600 flex items-center gap-1">
+              <AlertCircle size={13} className="shrink-0" />
+              {error}
+            </p>
+          )}
         </div>
-        <div>
-          <label className="text-xs font-medium text-slate-500 mb-1.5 block">Mobile</label>
-          <input
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="10-digit mobile number"
-            className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
-          />
+        <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-t border-slate-100 flex justify-end gap-2 shrink-0 bg-slate-50/50">
+          <button type="button" onClick={onClose} className="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Cancel</button>
+          <button type="submit" className="px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">Save changes</button>
         </div>
-        <div>
-          <label className="text-xs font-medium text-slate-500 mb-1.5 block">Address (Optional)</label>
-          <input
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            placeholder="Member address"
-            className="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
-          />
-        </div>
-        {error && (
-          <p className="text-xs text-red-600 flex items-center gap-1">
-            <AlertCircle size={13} className="shrink-0" />
-            {error}
-          </p>
-        )}
-      </div>
-      <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-t border-slate-100 flex justify-end gap-2 shrink-0 bg-slate-50/50">
-        <button onClick={onClose} className="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Cancel</button>
-        <button onClick={submit} className="px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">Save changes</button>
-      </div>
+      </form>
     </ModalShell>
   );
 }
