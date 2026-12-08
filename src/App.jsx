@@ -704,8 +704,6 @@ function QuickAction({ icon: Icon, title, desc, cta, onClick }) {
 }
 
 
-/*Members page*/
-
 
 function MembersPage({
   members, structures, searchQuery, setSearchQuery, categoryFilter, setCategoryFilter,
